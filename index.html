@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="te-Latn">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover lets us use iPhone safe-area insets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9F5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Navya — oka chinna universe ♡</title>
+  <meta name="description" content="Navya kosam, Nanda chesina oka chinna universe ♡">
+
+  <!-- Fonts are optional: if offline, elegant serif / cursive fallbacks are used -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <noscript>
+    <p style="padding:24px;font-family:serif;text-align:center">Ee website chudadaniki JavaScript on cheyyi Navyaaa ♡</p>
+  </noscript>
+
+  <!-- ============ Loader ============ -->
+  <div id="loader" role="status" aria-live="polite">
+    <svg class="loader-heart" viewBox="-24 -24 48 40" aria-hidden="true">
+      <path d="M0 10 C-22 -4 -12 -22 0 -10 C12 -22 22 -4 0 10Z" fill="#DFA9B9"/>
+    </svg>
+    <p class="hand">Konchem wait cheyyi Navyaaa…</p>
+    <div class="loader-bar"><i></i></div>
+  </div>
+
+  <!-- Global layers -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="glow" aria-hidden="true"></div>
+
+  <!-- ============ Opening experience ============ -->
+  <section id="intro" aria-label="Opening">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="cloud c3" aria-hidden="true"></div>
+
+    <div class="intro-inner">
+      <h1 class="intro-title">Heyyy Navyaaa ♡</h1>
+      <p class="intro-sub">Neekosam oka chinna world create chesaa…</p>
+
+      <div class="env-stage">
+        <div class="intro-kitten" data-kitten="intro" aria-hidden="true"></div>
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="env-letter"><span class="hand">Navya ki ♡</span></div>
+          <div class="env-front"></div>
+          <div class="env-flap"><span class="seal">♡</span></div>
+        </div>
+        <span class="heart-out" id="heartOut" aria-hidden="true">♡</span>
+      </div>
+
+      <button class="btn" id="openBtn" type="button">Open cheyyavaa? ♡</button>
+    </div>
+
+    <div class="pop-kittens" aria-hidden="true">
+      <div class="pk pk1" data-kitten="pop1"></div>
+      <div class="pk pk2" data-kitten="pop2"></div>
+      <div class="pk pk3" data-kitten="pop3"></div>
+    </div>
+  </section>
+
+  <!-- ============ Main story ============ -->
+  <main id="story" hidden>
+
+    <!-- 1. Letter -->
+    <section class="sec" id="letter" data-mood="#FFF9F5">
+      <div class="wrap">
+        <h2 class="write">Konchem naa maata vintaavaa?</h2>
+        <article class="card paper letter-card">
+          <div class="sleeper" data-kitten="sleeper" aria-hidden="true"></div>
+          <div class="hand-text reveal-lines">
+            <p>Navyaaa…</p>
+            <p>Nenu konni saarlu silent ga untaanu.</p>
+            <p>Konni saarlu em cheppalo ardham kaadhu.</p>
+            <p>Kaani okka vishayam cheppali…</p>
+            <p>Nenu ninnu ignore cheyyaledhu.</p>
+            <p>Naa feelings konchem hurt ayinappudu, nenu phone ki dooranga undali anukunna.</p>
+            <p>Adhi ninnu avoid cheyyadaniki kaadhu.</p>
+            <p>Nuvvu naaku important kaadhu ani kaadhu.</p>
+            <p>Just naa feelings ni konchem ardham chesukovadaniki time teesukunna anthe.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Her feelings -->
+    <section class="sec" id="feelings" data-mood="#F5EFFA">
+      <div class="wrap">
+        <h2 class="write">Nee feelings kuda important eh ♡</h2>
+        <article class="card glass">
+          <div class="soft-text reveal-lines">
+            <p>Nee past experiences valla relationships ante neeku konchem fear undochu ani naaku ardham ayyindhi.</p>
+            <p>Malli alanti situation edhuravuthundhemo ani bayapaduthunnav ani kuda ardham chesukogalanu.</p>
+            <p>Nenu nee fears ni ignore cheyyali ani anukovatledhu.</p>
+            <p>Nuvvu comfortable ga undali.</p>
+            <p>Neeku time kaavali ante teesuko.</p>
+            <p>Neeku space kaavali ante adhi kuda okay.</p>
+            <p>Nuvvu nannu love cheyyali ani, relationship loki raavali ani nenu force cheyyanu.</p>
+            <p>Nee feelings ni respect cheyyadam kuda naaku important.</p>
+          </div>
+        </article>
+        <div class="scene reveal" data-kitten="pair" role="img" aria-label="Rendu chinni kittens chandamama kindha kalisi kurchunnayi"></div>
+      </div>
+    </section>
+
+    <!-- 3. Why I made this -->
+    <section class="sec" id="why" data-mood="#FFF3EC">
+      <div class="wrap">
+        <h2 class="write">Endhuku intha chesaanante…</h2>
+        <article class="card glass">
+          <div class="soft-text reveal-lines">
+            <p>Naaku feelings express cheyyadam ishtam.</p>
+            <p>Chinna chinna things create cheyyadam, special ga feel cheyyinchela edhaina cheyyadam naaku nachuthundhi.</p>
+            <p>Nenu chese efforts anni edho return expect chesi kaadhu.</p>
+            <p>Nuvvu same feelings return cheyyali ani kuda kaadhu.</p>
+            <p>Naa feelings genuine ani neeku ardham avvali anthe.</p>
+            <p>Kaani naa feelings ni nenu kuda responsible ga handle chesukuntaanu.</p>
+          </div>
+        </article>
+        <div class="scene scene-small reveal" data-kitten="jar" role="img" aria-label="Oka kitten glass jar loki chinna heart petthesthundhi"></div>
+      </div>
+    </section>
+
+    <!-- 4. Memories -->
+    <section class="sec" id="memories" data-mood="#FFF9F5">
+      <div class="wrap wide">
+        <h2 class="write">Konni memories special eh…</h2>
+        <p class="hint">Photo meeda tap cheyyi, pedhadi ga chudochu ♡</p>
+        <div class="polaroids" id="polaroids"></div>
+      </div>
+    </section>
+
+    <!-- 5. Kitten world -->
+    <section class="sec" id="garden" data-mood="#FCEFF3">
+      <div class="wrap wide">
+        <h2 class="write">Chinni kitten world ♡</h2>
+        <p class="hint">Kittens ni tap cheyyi… avi edho cheptaayi.</p>
+        <div class="kitten-grid" id="kittenGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Promises -->
+    <section class="sec" id="promises" data-mood="#F6F1FA">
+      <div class="wrap">
+        <h2 class="write">Konni chinna maatalu…</h2>
+        <ul class="promises">
+          <li class="promise" tabindex="0">
+            <div class="p-kitten" data-kitten="promise1" aria-hidden="true"></div>
+            <p class="hand">Nee boundaries ni respect chesthaanu.</p>
+          </li>
+          <li class="promise" tabindex="0">
+            <div class="p-kitten" data-kitten="promise2" aria-hidden="true"></div>
+            <p class="hand">Ninnu relationship kosam force cheyyanu.</p>
+          </li>
+          <li class="promise" tabindex="0">
+            <div class="p-kitten" data-kitten="promise3" aria-hidden="true"></div>
+            <p class="hand">Naa feelings ni honest ga express chesthaanu.</p>
+          </li>
+          <li class="promise" tabindex="0">
+            <div class="p-kitten" data-kitten="promise4" aria-hidden="true"></div>
+            <p class="hand">Naa silence tho ninnu hurt cheyyadaniki try cheyyanu.</p>
+          </li>
+          <li class="promise" tabindex="0">
+            <div class="p-kitten" data-kitten="promise5" aria-hidden="true"></div>
+            <p class="hand">Nee decisions ni respect chesthaanu.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. Little surprises -->
+    <section class="sec" id="surprises" data-mood="#FFF6EE">
+      <div class="wrap">
+        <h2 class="write">Inko konni chinna surprises ♡</h2>
+
+        <!-- A. Secret letter -->
+        <article class="card glass tile">
+          <h3 class="tile-title">Chinna secret letter</h3>
+          <button class="mini-env" id="secretBtn" type="button" aria-expanded="false" aria-controls="secretCard">
+            <span class="mini-env-body"></span>
+            <span class="mini-env-flap"></span>
+            <span class="mini-env-seal">♡</span>
+            <span class="sr">Secret letter open cheyyi</span>
+          </button>
+          <div class="secret-card paper" id="secretCard" aria-hidden="true">
+            <p class="hand">Navyaaa… nuvvu ee varaku chadivaaka, okka chinna vishayam.</p>
+            <p class="hand">Nuvvu reply ivvaalsina avasaram ledhu. Ivvalani anipisthe ivvu, lekapothe adhi kuda okay.</p>
+            <p class="hand">Nuvvu happy ga, peaceful ga undadam naaku chaalu ♡</p>
+          </div>
+        </article>
+
+        <!-- B. Memory stars -->
+        <article class="card glass tile">
+          <h3 class="tile-title">Memory stars</h3>
+          <div class="star-sky" id="starSky"></div>
+          <p class="hand star-caption" id="starCaption" aria-live="polite">Chukkalni tap cheyyi ✦</p>
+        </article>
+
+        <!-- C. Flower garden -->
+        <article class="card glass tile">
+          <h3 class="tile-title">Chinna flower garden</h3>
+          <div class="flower-row" id="flowerRow"></div>
+          <p class="hand flower-caption" id="flowerCaption" aria-live="polite">Puvvulni tap cheyyi, bloom avuthayi ✿</p>
+        </article>
+
+        <!-- D. Kitten surprise -->
+        <article class="card glass tile">
+          <h3 class="tile-title">Kitten surprise</h3>
+          <div class="surprise" id="surprise">
+            <button class="surprise-q" id="surpriseBtn" type="button" aria-label="Surprise kitten ni pilavandi">?</button>
+            <div class="surprise-kitten" data-kitten="surprise" aria-hidden="true"></div>
+            <p class="bubble big hand" id="surpriseMsg" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <!-- E. Interactive heart -->
+        <article class="card glass tile">
+          <h3 class="tile-title">Chinna heart</h3>
+          <button class="big-heart" id="bigHeart" type="button" aria-label="Heart ni tap cheyyi">
+            <svg viewBox="-24 -24 48 40" aria-hidden="true">
+              <path d="M0 10 C-22 -4 -12 -22 0 -10 C12 -22 22 -4 0 10Z" fill="url(#hg)"/>
+              <defs>
+                <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F3C9D4"/>
+                  <stop offset="1" stop-color="#DFA9B9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </button>
+          <p class="hand heart-caption" id="heartCaption" aria-live="polite">Naa heart ni tap cheyyi ♡</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Final letter -->
+    <section class="sec night" id="final" data-mood="#2D2447">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="final-kitten" data-kitten="final" aria-hidden="true"></div>
+        <h2 class="write">Last ga okka maata Navyaaa…</h2>
+        <article class="final-letter">
+          <div class="hand-text reveal-lines">
+            <p>Nenu ninnu ignore cheyyaledhu.</p>
+            <p>Konchem hurt ayyi silent ga unna anthe.</p>
+            <p>Kaani adhi ninnu avoid cheyyadaniki kaadhu.</p>
+            <p>Naa feelings ni neeku explain cheyyali anipinchindhi.</p>
+            <p>Nuvvu naaku same feelings tho reply ivvaalsina avasaram ledhu.</p>
+            <p>Nuvvu ela feel avuthunnavo adhi honest ga cheppochu.</p>
+            <p>Nenu nee decision ni respect chesthaanu.</p>
+            <p>Mana madhya unna memories ni special ga feel avvadam naaku chaalu.</p>
+            <p>Thank you Navyaaa…</p>
+            <p>Naa life lo konni beautiful moments lo part ayinandhuku.</p>
+            <p class="signature">— Nanda ♡</p>
+          </div>
+        </article>
+        <p class="final-note write" id="finalNote">Take your time… Be yourself… ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Memory modal ============ -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Memory">
+    <div class="modal-card paper">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+      <div class="modal-photo" id="modalPhoto"></div>
+      <p class="hand modal-cap" id="modalCap"></p>
+      <p class="modal-note" id="modalNote"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
